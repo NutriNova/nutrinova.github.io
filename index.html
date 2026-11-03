@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NutriNova | Cocina sin preocuparte</title>
-    <!-- Tipografías: Comfortaa (Principal), DM Sans (Texto) y Lora (Citas) -->
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Lora:ital@1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,700;1,9..40,500&family=Lora:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Menú de Navegación -->
-    <header>
+    <!-- Menú de Navegación Glassmorphism -->
+    <header class="glass-header">
         <div class="nav-container">
             <a href="#" class="brand btn-interactive">
-                <img src="assets/icon.png" alt="Icono NutriNova" class="logo-icon">
-                <img src="assets/nombre.png" alt="NutriNova" class="logo-name">
+                <img src="assets/icon.svg" alt="Icono NutriNova" class="logo-icon">
+                <img src="assets/nombre.svg" alt="NutriNova" class="logo-name">
             </a>
-            <button class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú">
                 <span></span><span></span><span></span>
             </button>
             <nav id="nav-links">
@@ -31,47 +31,104 @@
         </div>
     </header>
 
-    <!-- Sección Hero (Principal) -->
+    <!-- Sección Hero (Fondo Blanco con orbes liquid) -->
     <section class="hero" id="inicio">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+
         <div class="hero-content fade-in">
             <h1>Cocina sin preocuparte. <br><span>Come a tu manera.</span></h1>
-            <p class="hero-subtitle">NutriNova simplifica tu vida. Elige lo que quieres comer, nosotros armamos la receta y tu lista de la compra exacta. Sin conocimientos de cocina, sin estrés.</p>
+            <p class="hero-subtitle">NutriNova simplifica tu vida. Escanea tu nevera o elige lo que se te antoja, nosotros armamos tus platos y la lista de compras exacta. Sin estrés, 100% automático.</p>
             <div class="hero-buttons">
                 <a href="#como-funciona" class="btn-primary btn-interactive">Descubre cómo</a>
                 <a href="#mision-vision" class="btn-secondary btn-interactive">Nuestra Misión</a>
             </div>
             <p class="quote">"Transformando la alimentación de forma accesible y creativa."</p>
         </div>
-        <div class="hero-image fade-in delay">
-            <!-- Estética de lista de la compra animada -->
-            <div class="shopping-list-card">
-                <h3>Lista de la Compra</h3>
-                <ul>
-                    <li><span class="check">✔</span> Tomates cherry</li>
-                    <li><span class="check">✔</span> Aguacate</li>
-                    <li><span class="check">✔</span> Quinoa</li>
-                    <li class="pending"><span class="check"></span> Salmón fresco</li>
-                    <li class="pending"><span class="check"></span> Espinacas</li>
-                </ul>
+
+        <!-- Animación interactiva del móvil (Escáner de app liquid glass) -->
+        <div class="hero-image fade-in delay" id="hero-3d-area">
+            <div class="phone-wrapper" id="phone-tilt">
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+
+                        <!-- Pantalla 1: Escaneando la nevera (Fondo claro) -->
+                        <div class="screen-scanner">
+                            <div class="scanner-orb"></div>
+                            <div class="scanner-laser"></div>
+                            <div class="fridge-shelf">
+                                <span class="food-item">🥦</span>
+                                <span class="food-item">🍅</span>
+                                <div class="detect-tag glass-panel tag-1">Brócoli</div>
+                            </div>
+                            <div class="fridge-shelf">
+                                <span class="food-item">🥩</span>
+                                <span class="food-item">🥚</span>
+                                <div class="detect-tag glass-panel tag-2">Proteína</div>
+                            </div>
+                            <div class="fridge-shelf">
+                                <span class="food-item">🥑</span>
+                                <span class="food-item">🥛</span>
+                                <div class="detect-tag glass-panel tag-3">Aguacate</div>
+                            </div>
+                        </div>
+
+                        <!-- Pantalla 2: Resultados (Liquid Glass) -->
+                        <div class="screen-results">
+                            <div class="result-orb"></div>
+                            <div class="result-header">¡Menú Generado! ✨</div>
+
+                            <div class="meal-card glass-panel">
+                                <div class="meal-icon">🥗</div>
+                                <div class="meal-details">
+                                    <h4>Bowl de Aguacate</h4>
+                                    <p>Sugerido • 15 min</p>
+                                </div>
+                            </div>
+
+                            <div class="meal-card glass-panel">
+                                <div class="meal-icon">🥩</div>
+                                <div class="meal-details">
+                                    <h4>Filete con Brócoli</h4>
+                                    <p>Sugerido • 25 min</p>
+                                </div>
+                            </div>
+
+                            <div class="list-preview glass-panel">
+                                <h4>🛒 Semanal</h4>
+                                <ul>
+                                    <li><span class="check">✔</span> Huevos</li>
+                                    <li><span class="check">✔</span> Leche entera</li>
+                                    <li><span class="dot"></span> Especias</li>
+                                </ul>
+                            </div>
+                            <button class="btn-app-sim">Ver Lista</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Cómo Funciona -->
+    <!-- Sección Cómo Funciona (Fondo Verdoso) -->
     <section class="how-it-works" id="como-funciona">
+        <div class="ambient-orb orb-3"></div>
+        <div class="ambient-orb orb-4"></div>
+
         <h2 class="section-title fade-in">Tu semana, organizada en 3 pasos</h2>
         <div class="steps-grid">
-            <div class="step-card fade-in">
+            <div class="step-card glass-panel fade-in">
                 <div class="step-number">1</div>
-                <h3>Elige qué comer</h3>
-                <p>Olvídate de buscar recetas complejas. Selecciona los platos que se te antojan y nosotros nos encargamos del resto.</p>
+                <h3>Escanea o elige</h3>
+                <p>Nuestra IA detecta lo que tienes en tu nevera, o bien, selecciona los platos que se te antojan. Olvídate de buscar recetas complejas.</p>
             </div>
-            <div class="step-card fade-in delay-1">
+            <div class="step-card glass-panel fade-in delay-1">
                 <div class="step-number">2</div>
                 <h3>Compra inteligente</h3>
-                <p>Generamos una lista de la compra exacta con los ingredientes que necesitas. Compras solo lo que vas a usar, ahorrando dinero y evitando el desperdicio.</p>
+                <p>Generamos una lista de la compra exacta con los ingredientes que te faltan. Compras solo lo que vas a usar, ahorrando dinero y evitando el desperdicio.</p>
             </div>
-            <div class="step-card fade-in delay-2">
+            <div class="step-card glass-panel fade-in delay-2">
                 <div class="step-number">3</div>
                 <h3>Cocina y disfruta</h3>
                 <p>Sigue pasos guiados y simplificados. Consigue una vida alimentaria saludable sin necesidad de ser un experto en nutrición ni cocina.</p>
@@ -79,7 +136,7 @@
         </div>
     </section>
 
-    <!-- Misión y Visión -->
+    <!-- Misión y Visión (Fondo Blanco) -->
     <section class="mission-vision" id="mision-vision">
         <div class="mv-container">
             <div class="mv-text fade-in">
@@ -93,35 +150,52 @@
         </div>
     </section>
 
-    <!-- Valores -->
+    <!-- Valores (Fondo Blanco con orbes sutiles) -->
     <section class="values" id="valores">
+        <div class="ambient-orb orb-1"></div>
         <h2 class="section-title fade-in">Los valores que nos mueven</h2>
         <div class="values-grid">
-            <div class="value-item fade-in">
+            <div class="value-item glass-panel fade-in">
                 <h3>Transparencia</h3>
                 <p>Claridad total con nuestros usuarios, mostrándote exactamente qué comes y por qué.</p>
             </div>
-            <div class="value-item fade-in delay-1">
+            <div class="value-item glass-panel fade-in delay-1">
                 <h3>Accesibilidad</h3>
                 <p>Una herramienta diseñada para todos, sin importar su nivel de conocimientos.</p>
             </div>
-            <div class="value-item fade-in delay-2">
+            <div class="value-item glass-panel fade-in delay-2">
                 <h3>Simplicidad</h3>
                 <p>Facilidad absoluta desde que decides qué comer hasta que pones el plato en la mesa.</p>
             </div>
-            <div class="value-item fade-in delay-3">
+            <div class="value-item glass-panel fade-in delay-3">
                 <h3>Creatividad</h3>
                 <p>Te ayudamos a encontrar maneras deliciosas y diversas de alimentarte mejor cada día.</p>
             </div>
         </div>
     </section>
 
-    <!-- CTA Pre-Footer (Verde) -->
+    <!-- CTA Pre-Footer (Centrado y Grande) -->
     <section class="cta-section" id="descargar">
+        <div class="ambient-orb orb-5"></div>
+        <div class="ambient-orb orb-6"></div>
+
         <div class="cta-content fade-in">
             <h2>Como ese amigo que te cuida</h2>
-            <p>Estamos aquí para simplificar tu trabajo en la cocina y cuidar de ti y de los tuyos.</p>
+            <p>Estamos aquí para simplificar tu trabajo en la cocina y cuidar de ti y de los tuyos. Nos encargamos de organizar todo para que solo te preocupes de disfrutar.</p>
             <a href="#" class="btn-yellow btn-interactive">Únete a NutriNova hoy</a>
+        </div>
+
+        <!-- Post-it / Lista en formato Liquid Glass (Más pequeño) -->
+        <div class="cta-visual fade-in delay-1">
+            <div class="shopping-list-card glass-panel">
+                <h3>Tu lista</h3>
+                <ul>
+                    <li><span class="check">✔</span> Tomates</li>
+                    <li><span class="check">✔</span> Aguacate</li>
+                    <li><span class="check">✔</span> Quinoa</li>
+                    <li class="pending"><span class="check"></span> Salmón</li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -130,10 +204,10 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <div class="brand filter-white">
-                    <img src="assets/icon.png" alt="Icono NutriNova" class="logo-icon">
-                    <img src="assets/nombre.png" alt="NutriNova" class="logo-name">
+                    <img src="assets/icon.svg" alt="Icono NutriNova" class="logo-icon">
+                    <img src="assets/nombre.svg" alt="NutriNova" class="logo-name">
                 </div>
-                <p>Tu asistente para una vida alimentaria más saludable y sin estrés.</p>
+                <p>Tu asistente inteligente para una vida alimentaria más saludable, automatizada y sin estrés.</p>
             </div>
             <div class="footer-links">
                 <p class="footer-title">Legal</p>
@@ -141,7 +215,7 @@
                 <a href="#" class="btn-interactive">Política de Privacidad</a>
             </div>
             <div class="footer-links">
-                <p class="footer-title">Enlaces</p>
+                <p class="footer-title">Empresa</p>
                 <a href="#mision-vision" class="btn-interactive">Misión</a>
                 <a href="#mision-vision" class="btn-interactive">Visión</a>
                 <a href="#valores" class="btn-interactive">Valores</a>
