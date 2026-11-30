@@ -260,9 +260,9 @@ nav a:hover { color: var(--green); }
 .promo-video {
     display: block; width: 100%;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
+    object-fit: contain; /* Muestra el vídeo completo; añade barras si la proporción no coincide */
     border-radius: 24px;
-    background: #0d1a14;
+    background: #000;
 }
 
 /* --- MISIÓN Y VISIÓN --- */
