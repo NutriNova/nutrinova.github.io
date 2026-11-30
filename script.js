@@ -41,7 +41,52 @@ document.addEventListener('DOMContentLoaded', () => {
         appearOnScroll.observe(element);
     });
 
-    // 3. Efecto Parallax 3D para el Móvil Liquid Glass
+    // 3. Vídeo de presentación: horizontal en escritorio, vertical en móvil
+    const promoVideo = document.getElementById('promo-video');
+    const mobileVideoQuery = window.matchMedia('(max-width: 768px)');
+
+    if (promoVideo) {
+        let videoInView = false;
+
+        const setPromoSource = () => {
+            const src = mobileVideoQuery.matches ? 'assets/NutriNovaVertical.mp4' : 'assets/NutriNovaHorizontal.mp4';
+            const poster = mobileVideoQuery.matches ? 'assets/poster-vertical.webp' : 'assets/poster-horizontal.webp';
+
+            if (promoVideo.dataset.src === src) return;
+
+            promoVideo.dataset.src = src;
+            promoVideo.poster = poster;
+            promoVideo.src = src;
+            promoVideo.load();
+
+            if (videoInView) {
+                promoVideo.play().catch(() => {});
+            }
+        };
+
+        setPromoSource();
+
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                videoInView = entry.isIntersecting;
+                if (videoInView) {
+                    promoVideo.play().catch(() => {});
+                } else {
+                    promoVideo.pause();
+                }
+            });
+        }, { threshold: 0.4 });
+
+        videoObserver.observe(promoVideo);
+
+        if (mobileVideoQuery.addEventListener) {
+            mobileVideoQuery.addEventListener('change', setPromoSource);
+        } else {
+            mobileVideoQuery.addListener(setPromoSource);
+        }
+    }
+
+    // 4. Efecto Parallax 3D para el Móvil Liquid Glass
     const heroArea = document.getElementById('hero-3d-area');
     const phoneWrapper = document.getElementById('phone-tilt');
 
@@ -64,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Feedback táctil
+    // 5. Feedback táctil
     const interactiveBtns = document.querySelectorAll('.btn-interactive');
     interactiveBtns.forEach(btn => {
         btn.addEventListener('touchstart', () => {
@@ -78,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, {passive: true});
     });
 
-    // 5. Scroll suave (Smooth Scroll)
+    // 6. Scroll suave (Smooth Scroll)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
